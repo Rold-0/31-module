@@ -1,0 +1,33 @@
+{% extends 'board/base.html' %}
+{% block title %}Мои отклики{% endblock %}
+{% block content %}
+<h2>Отклики на мои объявления</h2>
+<form method="get" class="mb-3">
+  <label for="ad">Фильтр по объявлению:</label>
+  <select name="ad" id="ad" class="form-select" onchange="this.form.submit()">
+    <option value="">Все</option>
+    {% for ad in ads %}
+      <option value="{{ ad.id }}" {% if ad.id|stringformat:'s' == selected_ad_id %}selected{% endif %}>{{ ad.title }}</option>
+    {% endfor %}
+  </select>
+</form>
+<table class="table table-bordered">
+  <thead><tr><th>Объявление</th><th>Текст отклика</th><th>Отправитель</th><th>Статус</th><th>Действия</th></tr></thead>
+  <tbody>
+  {% for reply in replies %}
+  <tr>
+    <td>{{ reply.ad.title }}</td>
+    <td>{{ reply.text }}</td>
+    <td>{{ reply.sender.email }}</td>
+    <td>{% if reply.is_accepted %}<span class="text-success">Принят</span>{% else %}Ожидает{% endif %}</td>
+    <td>
+      <a href="/replies/{{ reply.id }}/accept/" class="btn btn-sm btn-success">Принять</a>
+      <a href="/replies/{{ reply.id }}/delete/" class="btn btn-sm btn-danger">Удалить</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">Нет откликов</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

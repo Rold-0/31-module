@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <p>Здравствуйте, {{ ad.author.username }}!</p>
+    <p>Вы получили новый отклик на своё объявление <strong>«{{ ad.title }}»</strong>.</p>
+    <p><strong>Автор:</strong> {{ reply.sender.email }}</p>
+    <p><strong>Текст отклика:</strong></p>
+    <blockquote>{{ reply.text }}</blockquote>
+    <p>Просмотреть все отклики можно в личном кабинете:<br>
+       <a href="{{ site_url }}/my/replies/">{{ site_url }}/my/replies/</a>
+    </p>
+    <p>С уважением,<br>Команда Bulletin Board</p>
+  </body>
+</html>

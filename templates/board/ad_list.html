@@ -1,0 +1,21 @@
+{% extends 'board/base.html' %}
+{% block title %}Объявления{% endblock %}
+{% block content %}
+<h2>Список объявлений</h2>
+<a class="btn btn-success mb-3" href="/ads/create/">Создать объявление</a>
+<table class="table table-striped">
+  <thead><tr><th>Заголовок</th><th>Категория</th><th>Автор</th><th>Дата</th></tr></thead>
+  <tbody>
+  {% for ad in ads %}
+  <tr>
+    <td><a href="/ads/{{ ad.id }}/">{{ ad.title }}</a></td>
+    <td>{{ ad.get_category_display }}</td>
+    <td>{{ ad.author.username }}</td>
+    <td>{{ ad.created_at|date:'d.m.Y H:i' }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">Объявлений пока нет.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

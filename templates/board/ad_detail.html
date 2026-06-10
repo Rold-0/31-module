@@ -1,0 +1,24 @@
+{% extends 'board/base.html' %}
+{% block title %}{{ ad.title }}{% endblock %}
+{% block content %}
+<h2>{{ ad.title }}</h2>
+<div class="mb-3">
+  <strong>Категория:</strong> {{ ad.get_category_display }}<br>
+  <strong>Автор:</strong> {{ ad.author.username }}<br>
+  <small>{{ ad.created_at|date:'d.m.Y H:i' }}</small>
+</div>
+<div class="border p-3 mb-3">{{ ad.content|safe }}</div>
+{% if ad.images.all %}
+  {% for img in ad.images.all %}
+    <img src="{{ img.image.url }}" class="img-fluid mb-2" alt="{{ img.caption }}">
+  {% endfor %}
+{% endif %}
+{% if user.is_authenticated and user != ad.author %}
+<h4>Откликнуться</h4>
+<form method="post" action="/ads/{{ ad.id }}/reply/">
+  {% csrf_token %}
+  {{ reply_form.as_p }}
+  <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endif %}
+{% endblock %}

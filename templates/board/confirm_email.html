@@ -1,0 +1,18 @@
+{% extends 'board/base.html' %}
+{% block title %}Подтверждение email{% endblock %}
+{% block content %}
+<h2>Подтверждение email</h2>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="email">Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label for="code">Код подтверждения</label>
+    <input type="text" name="code" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Подтвердить</button>
+</form>
+{% endblock %}
